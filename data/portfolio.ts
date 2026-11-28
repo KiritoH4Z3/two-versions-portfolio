@@ -39,6 +39,8 @@ export interface FlagshipStep {
   label: string;
   title: string;
   body: string;
+  link?: string;
+  linkLabel?: string;
 }
 
 // Shape-identical to Stat on purpose — StatCell/useCountUp render these directly.
@@ -59,8 +61,10 @@ export interface Flagship {
   link?: string;
   linkLabel?: string;
   badge?: string;
-  mock: "quote" | "dashboard";
+  // "quote" draws the CSS mock beside the story; "video" plays a recorded demo across the full width above it.
+  mock: "quote" | "video";
   mockImg?: string; // set to a /assets path later to swap the CSS mock for a real screenshot
+  video?: { src: string; poster: string; label: string; caption: string };
 }
 
 export interface ServiceItem {
@@ -206,8 +210,8 @@ export const projects: Project[] = [
 
 export const FLAGSHIPS_HEADER = {
   label: "// FLAGSHIP_SYSTEMS",
-  title: "Two products I'm proud of.",
-  sub: "Both solve expensive problems for UAE businesses: quotes that take too long, and government deadlines that are easy to miss. I designed, built and tested each one myself.",
+  title: "Two pieces of work I'm proud of.",
+  sub: "Both solve expensive problems for UAE businesses: quotes that take too long, and compliance that is easy to get wrong. I designed, built and tested each one myself.",
 } as const;
 
 export const flagships: Flagship[] = [
@@ -247,38 +251,55 @@ export const flagships: Flagship[] = [
   },
   {
     id: "wajib",
-    name: "Wajib",
-    kicker: "// FLAGSHIP_02 · PRIVATE BETA",
-    badge: "PRIVATE BETA",
+    name: "The Wajib line",
+    kicker: "// FLAGSHIP_02 · OPEN SOURCE",
     oneLiner:
-      "Every UAE government deadline your business has: computed, tracked and politely nagging you before it gets expensive.",
+      "Wajib (واجب) is Arabic for obligation. A small UAE business answers to several authorities at once, and from 2027 its invoices must follow a new electronic format. These three projects take that load off the owner's desk, each one built on what the last taught me.",
     steps: [
       {
-        label: "// PROBLEM",
-        title: "68,000 businesses missed the same deadline.",
-        body: "That's how many used the FTA's penalty-waiver program after missing one Corporate Tax deadline. That's not 68,000 careless owners. That's a missing system. So I built the system.",
+        label: "// 01 · WAJIB",
+        title: "What does my business owe, and when?",
+        body: "A working prototype of a compliance dashboard. Type in a company's basic facts and its rules engine works out every deadline: Corporate Tax, VAT, trade licence, payroll and visas. 7 versioned rules, each citing its source, covered by 23 tests.",
+        link: "https://github.com/KiritoH4Z3/wajib",
+        linkLabel: "Wajib on GitHub",
       },
       {
-        label: "// HOW_IT_WORKS",
-        title: "It reads your paperwork so you don't have to.",
-        body: "Upload your trade licence, VAT certificate, visas. Arabic or English, it doesn't mind. AI extracts the facts, then a versioned, tested rules engine computes every deadline you actually owe: Corporate Tax, VAT returns, licence renewal, WPS payroll, visas and Emirates ID, all on one dashboard, with a running total of fines avoided.",
+        label: "// 02 · WAJIB_DOCBENCH",
+        title: "Which AI model should read the documents?",
+        body: "Two UAE-built open models on a laptop GPU against Gemini, across 60 synthetic documents in Arabic and English. On English the local model scored 0.98 to Gemini's 1.00. On Arabic no model reached my 0.85 target, and for the two stronger models most of the misses traced back to OCR.",
+        link: "https://github.com/KiritoH4Z3/wajib-docbench",
+        linkLabel: "DocBench on GitHub",
+      },
+      {
+        label: "// 03 · WAJIB_PREFLIGHT",
+        title: "Will my invoices pass the 2027 e-invoicing format?",
+        body: "LangGraph agents read each invoice and suggest values, tested code decides what gets written, and a person confirms what the page can't settle. Across 97 evaluation cases it wrote no invalid file and no value without a source. The AWS stack is written in CDK and tested on emulators so far.",
+        link: "https://github.com/KiritoH4Z3/wajib-preflight",
+        linkLabel: "Preflight on GitHub",
       },
       {
         label: "// TRUST_PRINCIPLE",
-        title: "Deadlines come from rules, not vibes.",
-        body: "Same principle as QuickQuote: the AI reads documents, but every date on your dashboard comes from a rules engine with version history and tests, one that updates as UAE regulations change. Then it escalates at 90, 60, 30, 7 and 1 days out, on WhatsApp and email, because a compliance tool that's easy to ignore is just a fancier calendar.",
+        title: "The AI reads. Tested code decides.",
+        body: "One rule runs through all three: the AI reads and suggests, tested code makes the decision, and a person confirms what code can't check. The DocBench and Preflight numbers can be reproduced from their repositories with one command and no API key.",
       },
     ],
     metrics: [
-      { n: 68, suf: "k+", l: "Businesses hit by one missed deadline" },
-      { n: 5, suf: "", l: "Alert escalation tiers" },
-      { n: 8, suf: "", l: "Obligations tracked" },
-      { n: 2, suf: "", l: "Languages it reads" },
+      { n: 7, suf: "", l: "Versioned compliance rules" },
+      { n: 23, suf: "", l: "Tests on the rules engine" },
+      { n: 60, suf: "", l: "Documents in the model benchmark" },
+      { n: 97, suf: "", l: "Invoice cases in the agent evaluation" },
     ],
-    stack: ["AI document extraction", "Rules engine", "WhatsApp + email alerts"],
-    link: "https://wa.me/971564006697",
-    linkLabel: "Request a demo",
-    mock: "dashboard",
+    stack: ["Next.js 14", "LangGraph", "Local open models", "Gemini", "AWS CDK"],
+    link: "https://github.com/KiritoH4Z3#for-employers",
+    linkLabel: "The whole line on GitHub",
+    mock: "video",
+    video: {
+      src: "/assets/wajib-line.mp4",
+      poster: "/assets/wajib-line-poster.webp",
+      caption: "46 seconds, captioned, no sound. The player opens it full screen.",
+      label:
+        "The Wajib line in 46 seconds, captioned and silent: a company's facts are typed into Wajib and corrected, five deadlines are worked out, the DocBench results appear as a chart, and a Preflight run ends with three valid invoices.",
+    },
   },
 ];
 

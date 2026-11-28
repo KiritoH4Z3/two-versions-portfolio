@@ -177,7 +177,81 @@
   box-shadow: 0 0 26px rgba(0, 255, 208, 0.6);
 }
 
+/* ---- Wide layout: a recorded demo above the story ---- */
+.videoStage {
+  margin-bottom: 30px;
+}
+.videoPanel {
+  position: relative;
+  border: 1px solid rgba(0, 255, 208, 0.22);
+  border-radius: 20px;
+  background: linear-gradient(150deg, #0f1c26, #0a1016);
+  padding: clamp(8px, 1.2vw, 14px);
+  overflow: hidden;
+  box-shadow: 0 30px 80px -40px rgba(0, 255, 208, 0.35);
+}
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #0b0e14;
+}
+.videoCaption {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #bcccd2;
+}
+/* Balanced titles, so "e-invoicing" never splits at its hyphen in a two-column card. */
+.stepsWide .stepTitle {
+  text-wrap: balance;
+}
+.stepsWide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.metricsWide {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(0, 255, 208, 0.15);
+  border: 1px solid rgba(0, 255, 208, 0.15);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 36px;
+}
+.stepLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: #00ffd0;
+  text-decoration: none;
+}
+.stepLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.stepLink:focus-visible {
+  outline: 2px solid #00ffd0;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 @media (max-width: 900px) {
+  .stepsWide {
+    grid-template-columns: 1fr;
+  }
+  .metricsWide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .grid {
     grid-template-columns: 1fr;
   }

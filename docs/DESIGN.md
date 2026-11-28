@@ -79,7 +79,7 @@ desktop                                   phone (390)
 
 ## 6. Depth and shapes
 Panels 20px radius, buttons 8px, chips 6px (the prototype's scale). Depth is borders and glows, no
-drop shadows in the grid. The flagship panels tilt toward the pointer in CSS 3D, 5 degrees at most.
+drop shadows in the grid. The QuickQuote panel tilts toward the pointer in CSS 3D, 5 degrees at most. The Wajib line's video panel does not tilt, so its controls stay under the pointer.
 
 ## 7. Components and states
 Doors, cover transitions, stat cells, flagship showcases, project cards, ZEQLAR section, contact panel.
@@ -100,6 +100,11 @@ feeds scroll-linked motion; `lib/assemble.ts` holds the pure maths and is unit t
 ## 9. Imagery
 Portrait and hobby photos are AVIF/WebP with a JPEG fallback, sized to their rendered box, metadata
 stripped (`wmr audit-dir public/` clean on 2026-11-11). No scrims carry text over photographs.
+The Wajib line demo (`public/assets/wajib-line.mp4`, 2.1 MB, 1920x1080, silent, captions burned in) is
+made in the Zeqlar studio, copied with its metadata stripped and `+faststart`, and loads nothing until it
+scrolls into view (`preload="none"`, `components/professional/FlagshipVideo.tsx`). It plays muted on a
+loop while 40% of it is visible, pauses when it leaves, and under reduced motion waits for the controls.
+Its poster is a 24 KB WebP of the form being filled in.
 
 ## 10. Voice
 First person, dry, specific. All copy lives in `data/portfolio.ts`. Facts about ZEQLAR are checked
@@ -153,3 +158,15 @@ count halves, pointer tilt is off (no hover), facts fold to a 2x2 grid. Touch ta
   sun and moon carry the walk on their own), and the faint solid ZEQLAR word that faded in behind the
   particles once all three syllables landed. While the particle scene is live the heading now stays
   transparent throughout; without WebGL or under reduced motion it is still the full solid wordmark.
+- 2026-11-29 The Wajib flagship became the Wajib line at Abdullah's request: Wajib, Wajib DocBench and
+  Wajib Preflight as one story, with the copy and numbers taken from the GitHub profile's "For
+  employers" section (each number traced there to its repository). "Private beta" and the WhatsApp demo
+  button went, because all three repositories are public; each project card now links to its own.
+  The CSS dashboard mock is replaced by the 46-second demo video and deleted. The video's captions are
+  drawn for a full screen, so this flagship lays out wide (video across the container, cards two by
+  two, figures four across) instead of using the 460px sticky column; adjacent flagships no longer share
+  one layout. The figures are 7, 23, 60 and 97: a "0 invalid files" cell was tried and refused by
+  `scripts/check-export.mjs`, whose zero-counter guard is kept as it is, so the zero lives in the text.
+  The flagships heading now reads "Two pieces of work I'm proud of", since the second is three projects.
+  Phone (390): the video is 328px wide and its captions are too small to read there, so a line under it
+  says the player opens it full screen.

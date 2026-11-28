@@ -34,7 +34,7 @@ bar, so back, forward, reload and a copied link all do what you expect.
   EQ, LAR), then tilt with the pointer. Targets are sampled from the server-rendered heading at
   the pixel positions the browser laid it out, so it lines up at any width.
 - **Landing particle field** and **professional wire terrain**: one shader each.
-- **Flagship panels** lean toward the pointer in CSS 3D (5 degrees at most).
+- **The QuickQuote panel** leans toward the pointer in CSS 3D (5 degrees at most). The Wajib line shows a recorded demo instead, which plays only while it is on screen and never on its own under reduced motion.
 
 All three WebGL scenes share one lazy chunk that is never in the main bundle. They mount after
 the page is idle, stop rendering offscreen, and are skipped entirely with reduced motion or no
